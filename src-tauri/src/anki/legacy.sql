@@ -1,0 +1,12 @@
+CREATE TABLE col(id integer PRIMARY KEY,crt integer,mod integer,scm integer,ver integer,dty integer,usn integer,ls integer,conf text,models text,decks text,dconf text,tags text);
+CREATE TABLE notes(id integer PRIMARY KEY,guid text,mid integer,mod integer,usn integer,tags text,flds text,sfld integer,csum integer,flags integer,data text);
+CREATE TABLE cards(id integer PRIMARY KEY,nid integer,did integer,ord integer,mod integer,usn integer,type integer,queue integer,due integer,ivl integer,factor integer,reps integer,lapses integer,left integer,odue integer,odid integer,flags integer,data text);
+CREATE TABLE revlog(id integer PRIMARY KEY,cid integer,usn integer,ease integer,ivl integer,lastIvl integer,factor integer,time integer,type integer);
+CREATE TABLE graves(usn integer,oid integer,type integer);
+CREATE INDEX ix_notes_usn ON notes(usn);
+CREATE INDEX ix_cards_usn ON cards(usn);
+CREATE INDEX ix_revlog_usn ON revlog(usn);
+CREATE INDEX ix_cards_nid ON cards(nid);
+CREATE INDEX ix_cards_sched ON cards(did,queue,due);
+CREATE INDEX ix_revlog_cid ON revlog(cid);
+CREATE INDEX ix_notes_csum ON notes(csum);

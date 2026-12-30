@@ -1,0 +1,38 @@
+[package]
+name = "pine-study"
+version = "0.4.3"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+dom_query = {version="0.30.1",default-features=false}
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled", "backup", "hooks", "limits", "serialize"] }
+zip = { version = "6", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+prost = "0.14"
+zstd = "0.13"
+sha2 = "0.11"
+sha1 = "0.11"
+base64 = "0.23"
+regex = "1"
+png = "0.18"
+roxmltree = "0.21"
+chrono = "0.4"
+anyhow = "1"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem","Win32_System_SystemInformation","Win32_System_Diagnostics_ToolHelp","Win32_System_Threading","Win32_System_ProcessStatus","Win32_System_WindowsProgramming", "Win32_UI_WindowsAndMessaging","Win32_UI_Controls_Dialogs"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+probe = ["windows-sys/Win32_Graphics_Gdi","windows-sys/Win32_Storage_Xps"]
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = true

@@ -1,0 +1,341 @@
+.memory {
+  width: min(91%, 860px);
+  margin: 14px auto 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+  gap: 14px;
+}
+.memory .row,
+.memory .toolbar label,
+.deck-row,
+.metrics,
+.grading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.memory .clip,
+.memory .grow {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.memory .grow {
+  flex: 1;
+}
+.memory .heading,
+.memory .toolbar {
+  min-height: 40px;
+}
+.memory h1,
+.memory h3 {
+  margin: 0;
+}
+.memory h3 {
+  font-size: 17px;
+}
+.memory .hint,
+.deck-row small {
+  color: #6c786f;
+  font-size: 13px;
+}
+.memory .quiet {
+  border-radius: 10px;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+.memory .scroll,
+.memory .reading {
+  overflow: auto;
+  scrollbar-width: thin;
+  min-height: 0;
+  flex: 1;
+}
+.memory .reading {
+  background: #fffefaaa;
+  border-radius: 20px;
+  scrollbar-gutter: stable both-edges;
+}
+.memory .sheet {
+  max-width: 780px;
+  padding: clamp(20px, 3vw, 40px);
+  margin: auto;
+}
+.memory .solution {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.memory .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.13em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.memory .empty {
+  text-align: center;
+  padding: 48px 12px;
+}
+.grading {
+  flex-direction: column;
+  min-height: 88px;
+  justify-content: center;
+}
+.grading p {
+  margin: 0;
+  min-height: 20px;
+}
+.grades button {
+  flex-direction: column;
+  gap: 0;
+  height: 58px;
+  min-width: 114px;
+  border-radius: 16px;
+}
+.grades small {
+  opacity: 0.85;
+}
+.memory .notice {
+  padding: 10px 16px;
+  background: var(--mist);
+  border-radius: 12px;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.memory .warn {
+  background: #f8e6d7;
+  color: #8a452d;
+}
+.memory .report {
+  user-select: text;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  padding-right: 8px;
+}
+.memory details {
+  padding-block: 12px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.memory .overview {
+  background: linear-gradient(115deg, var(--mist), #f3f1e2);
+  border-radius: 22px;
+  padding: 18px 26px 22px;
+}
+.memory .overview strong {
+  font-size: 17px;
+}
+.metrics {
+  margin-top: 16px;
+}
+.metrics > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #607263;
+}
+.metrics b {
+  font: 500 28px/1.25 'Segoe UI';
+  color: var(--ink);
+}
+.memory .toolbar label {
+  background: #ffffff80;
+  border-radius: 12px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+.memory .toolbar input {
+  width: 114px;
+  padding: 8px 0;
+  cursor: text;
+  background: none;
+  border: none;
+  color: var(--ink);
+}
+.deck-row {
+  border-bottom: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+.deck-row.chosen {
+  background: var(--mist);
+  border-color: transparent;
+}
+.deck-row > button:first-child {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  justify-content: start;
+  border-radius: 8px;
+}
+.deck-row .hint {
+  white-space: nowrap;
+}
+.deck-row .lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.memory .form {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  padding-right: 6px;
+}
+.memory .form label {
+  display: block;
+  margin: 10px 0;
+  color: var(--accent);
+}
+.memory .form :is(select, textarea, input) {
+  display: block;
+  width: 100%;
+  border: 1px solid #314a3726;
+  border-radius: 12px;
+  background: #fffefabb;
+  color: var(--ink);
+  font: inherit;
+  padding: 9px 14px;
+  margin-top: 5px;
+}
+.memory .form :is(input, textarea) {
+  cursor: text;
+}
+.memory textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.memory .form pre {
+  white-space: pre-wrap;
+  user-select: text;
+}
+.memory .form form,
+.memory .form > p,
+.memory .form form p,
+.memory .form > .notice {
+  margin-block: 18px;
+}
+.memory .form form {
+  max-width: 630px;
+  margin-inline: auto;
+}
+.memory .form form + form {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.memory .form label.grow {
+  white-space: normal;
+}
+.memory .sample-row {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.memory .sample-row p {
+  margin: 4px 0;
+}
+.memory .secondary[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.memory .form .helpers button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.memory .form .helpers {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.memory .form .native-key {
+  max-width: 152px;
+}
+.memory .form .native-trace {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+.memory .form .reading {
+  height: auto;
+  flex: none;
+}
+.memory .tools {
+  overflow: visible;
+  flex: none;
+  padding-right: 0;
+}
+.memory .tools select {
+  width: auto;
+  max-width: 24%;
+}
+.memory .tools input,
+.memory .tools select {
+  margin: 0;
+  height: 44px;
+}
+.memory .card-row {
+  min-height: 68px;
+  border-bottom: 1px solid var(--border);
+  gap: 6px;
+}
+.card-row button.grow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.card-row .clip {
+  max-width: 100%;
+  display: block;
+  text-align: left;
+}
+.card-row strong {
+  font-weight: 500;
+  font-size: 15px;
+}
+.memory .actions {
+  gap: 6px;
+}
+.memory .history {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.history th,
+.history td {
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-height: 700px) {
+  .memory {
+    gap: 6px;
+    margin-top: 4px;
+    padding-bottom: 8px;
+  }
+  .memory .overview {
+    padding: 10px 18px;
+  }
+  .memory .metrics {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 1020px) {
+  .memory .row {
+    gap: 6px;
+  }
+  .memory .quiet {
+    padding: 7px 8px;
+  }
+  .memory .secondary {
+    padding: 0 14px;
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "松灯自习室",
+  "version": "0.4.3",
+  "identifier": "local.pine.study",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "create": false,
+        "label": "main",
+        "title": "松灯自习室",
+        "width": 1140,
+        "height": 800,
+        "minWidth": 880,
+        "minHeight": 640,
+        "center": true,
+        "decorations": false,
+        "visible": false
+      },
+      {
+        "create": false,
+        "label": "mini",
+        "title": "松灯 · 桌面",
+        "url": "index.html#mini",
+        "width": 240,
+        "height": 200,
+        "visible": false,
+        "focus": false,
+        "focusable": false,
+        "transparent": true,
+        "shadow": false,
+        "decorations": false,
+        "resizable": false,
+        "skipTaskbar": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
+      "capabilities": [
+        {
+          "identifier": "local-ui",
+          "windows": ["main", "mini"],
+          "permissions": [
+            "core:event:allow-listen",
+            "core:event:allow-unlisten"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico", "icons/icon.png"] }
+}
