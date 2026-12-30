@@ -91,6 +91,16 @@
   <img src="docs/screenshots/scene-library-v0.4.4.png" width="840" alt="场景库、导入场景按钮及内置书屋预览">
 </p>
 
+### 06 · 制作你自己的桌面小世界
+
+除了内置松灯书屋，Windows 下载包的 `场景包` 文件夹还附带 **海崖灯塔、雪夜书车、春町驿（樱花电车站）** 三个可选场景。先解压软件，再打开「场景库 → 导入场景」选择其中的 ZIP，即可使用。
+
+想要自己的模型？可以用 [PixMint](https://github.com/zxdclyz/pixmint/blob/main/README.zh-CN.md) 建模，或使用自己的原创像素素材；松灯只需要最终渲染后的图片，不需要运行建模工具。
+
+**创作流程：** 确定主题 → 建模/绘制 → 导出透明 PNG 与无损循环 WebP → 生成 manifest 并打包 → 场景库导入。
+
+建议尺寸 240×192、固定等距视角、8 fps、10 秒循环，只加入轻缓的小动效。详细的 AI 建模提示词、打包脚本、许可要求和协议示例都在 **[自定义场景制作教程](docs/SCENE_GUIDE.md)**，按步骤操作即可。
+
 ## 使用方式
 
 **运行条件：** Windows 10/11 x64、Microsoft Edge WebView2 Runtime。当前主要在 Windows 11 x64 实测，其他操作系统和多显示器/高 DPI 环境尚未全面验证。
