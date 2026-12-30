@@ -161,6 +161,9 @@ fn run_test(app: &AppHandle) -> Result<()> {
     let initial = status(&main)?;
     record(app, "initial", initial.clone())?;
     ensure!(initial["dom"]["model"] == "playing", "动画未就绪");
+    if std::env::args().nth(1).as_deref() == Some("--retired-scene") {
+        return retired_scene(app, &main);
+    }
     if std::env::args().nth(1).as_deref() == Some("--subjects-reopen") {
         return study_probe::reopen_subjects(app, &main);
     }
@@ -291,15 +294,14 @@ fn run_test(app: &AppHandle) -> Result<()> {
         "复习或会话未保存"
     );
     click(&main, "[data-page='3']")?;
-    click(&main, "[data-scene='quiet']")?;
+    ensure!(eval(&main, "!document.querySelector('[data-scene=quiet]')")? == true);
+    click(&main, "[data-scene='lamplight']")?;
     let still = status(&main)?;
     record(app, "replaced", still.clone())?;
     ensure!(
-        still["dom"]["model"] == "still" && lock(app)?.desk.settings.scene == "quiet",
-        "场景切换失败"
+        still["dom"]["model"] == "still" && lock(app)?.desk.settings.scene == "lamplight",
+        "保留的静态画面未正确显示"
     );
-    click(&main, "[data-page='3']")?;
-    click(&main, "[data-scene='lamplight']")?;
     click(&main, "[data-animation]")?;
     // Force failure of the animation decoder only inside the test webview.
     eval(
@@ -381,4 +383,43 @@ pub fn start(app: AppHandle) {
         );
         app.exit(0);
     });
+}
+
+fn retired_scene(app: &AppHandle, w: &WebviewWindow) -> Result<()> {
+    use memory_probe::{shot, wait};
+    ensure!(
+        lock(app)?.desk.settings.scene == "lamplight",
+        "旧设置未回退"
+    );
+    ensure!(status(w)?["dom"]["scene"] == "松灯书屋");
+    click(w, "[data-page='3']")?;
+    wait(w,"document.querySelectorAll('.gallery article').length===1 && !!document.querySelector('[data-scene=lamplight]') && !document.querySelector('[data-scene=quiet]') && !!document.querySelector('[data-preview-stage] .model[data-mode=playing]')")?;
+    shot(w, "scene-library")?;
+    record(app, "retired_catalog", status(w)?)?;
+    click(w, "[data-scene=lamplight]")?;
+    click(w, "[data-animation]")?;
+    wait(
+        w,
+        "!!document.querySelector('.stage .model[data-mode=still]')",
+    )?;
+    record(app, "paused_fallback", status(w)?)?;
+    click(w, "[data-animation]")?;
+    wait(
+        w,
+        "!!document.querySelector('.stage .model[data-mode=playing]')",
+    )?;
+    // Fail the decoder only in this isolated test WebView.
+    eval(
+        w,
+        "Object.defineProperty(window,'ImageDecoder',{value:undefined,configurable:true}); true",
+    )?;
+    click(w, "[data-animation]")?;
+    click(w, "[data-animation]")?;
+    wait(
+        w,
+        "!!document.querySelector('.stage .model[data-mode=fallback]')",
+    )?;
+    record(app, "decoder_fallback", status(w)?)?;
+    ensure!(lock(app)?.desk.settings.scene == "lamplight");
+    Ok(())
 }

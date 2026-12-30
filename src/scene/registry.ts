@@ -1,15 +1,15 @@
 import { shallowReactive, ref } from 'vue'
 import { validate, type Scene } from './renderer'
 import pine from './packs/lamplight.json'
-import quiet from './packs/quiet.json'
-export const scenes = shallowReactive<Scene[]>([
-  validate(pine),
-  validate(quiet),
-])
+export const scenes = shallowReactive<Scene[]>([validate(pine)])
 export const skipped = ref(0)
 const failed = new Set<string>()
 export function register(s: Scene) {
-  if (!failed.has(s.sceneId) && !scenes.some((v) => v.sceneId === s.sceneId))
+  if (
+    s.sceneId !== 'quiet' &&
+    !failed.has(s.sceneId) &&
+    !scenes.some((v) => v.sceneId === s.sceneId)
+  )
     scenes.push(validate({ ...s, installed: true }))
 }
 export function unavailable(pack: Scene) {

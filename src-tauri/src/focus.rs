@@ -158,6 +158,7 @@ impl Settings {
         );
         ensure!(
             !self.scene.is_empty()
+                && self.scene != "quiet"
                 && self.scene.len() <= 48
                 && self
                     .scene

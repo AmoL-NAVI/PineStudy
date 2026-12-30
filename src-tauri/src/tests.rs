@@ -87,7 +87,7 @@ fn free_focus_and_settings_reopen() {
     let mut s = service();
     let mut pref = s.desk.settings.clone();
     pref.mode = Mode::Free;
-    pref.scene = "quiet".into();
+    pref.scene = "independent-fixture".into();
     pref.subject = "阅读".into();
     act(&mut s, Action::Set { settings: pref }, 0);
     act(&mut s, Action::Start, 0);
@@ -95,7 +95,7 @@ fn free_focus_and_settings_reopen() {
     assert_eq!(s.view(now(3000000)).unwrap().summary.today, 0);
     act(&mut s, Action::Finish, 3600000);
     let s = Service::boot(s.db, now(3700000)).unwrap();
-    assert_eq!(s.desk.settings.scene, "quiet");
+    assert_eq!(s.desk.settings.scene, "independent-fixture");
     assert_eq!(
         s.view(now(3700000)).unwrap().summary.subjects["阅读"],
         3600000
@@ -663,4 +663,44 @@ fn subject_archive_preserves_history_across_reopen() {
     assert_eq!(s.view(now(3500)).unwrap().summary.subjects["OS"], 2000);
     drop(s);
     std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn retired_builtin_load_fallback_is_non_destructive() {
+    let mut s = service();
+    act(&mut s, Action::Start, 0);
+    act(&mut s, Action::Finish, 5000);
+    // Simulate a v0.4.3 checkpoint that selected the retired rear view.
+    s.db.execute(
+        "UPDATE workspace SET state=json_set(state,'$.settings.scene','quiet')",
+        [],
+    )
+    .unwrap();
+    let raw = |s: &Service| {
+        s.db.query_row("SELECT state FROM workspace WHERE id=1", [], |r| {
+            r.get::<_, String>(0)
+        })
+        .unwrap()
+    };
+    let saved = raw(&s);
+    let mut s = Service::boot(s.db, now(6000)).unwrap();
+    assert_eq!(s.desk.settings.scene, "lamplight");
+    assert_eq!(raw(&s), saved);
+    let before = s.view(now(6000)).unwrap().summary;
+    let mut settings = s.desk.settings.clone();
+    settings.scene = "quiet".into();
+    assert!(s
+        .act(s.desk.revision, Action::Set { settings }, now(6000))
+        .is_err());
+    assert_eq!(raw(&s), saved);
+    let mut settings = s.desk.settings.clone();
+    settings.scene = "imported-synthetic".into();
+    act(&mut s, Action::Set { settings }, 6000);
+    let s = Service::boot(s.db, now(7000)).unwrap();
+    assert_eq!(s.desk.settings.scene, "imported-synthetic");
+    let after = s.view(now(7000)).unwrap().summary;
+    assert_eq!(
+        (before.today, before.sessions, before.days, before.subjects),
+        (after.today, after.sessions, after.days, after.subjects)
+    );
 }

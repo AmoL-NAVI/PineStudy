@@ -298,9 +298,7 @@ fn focus_action(app: AppHandle, revision: i64, action: Action) -> Reply<()> {
     let res = (|| -> Result<()> {
         if let Action::Set { settings } = &action {
             let id = &settings.scene;
-            if !matches!(id.as_str(), "lamplight" | "quiet")
-                && lock(&app)?.desk.settings.scene != *id
-            {
+            if id != "lamplight" && lock(&app)?.desk.settings.scene != *id {
                 ensure!(scenes(&app)?.get(id).is_some(), "该场景不可用");
             }
         }
@@ -548,6 +546,14 @@ pub fn run() {
                 probe::copy_subject_fixture(&dir)?;
             }
             let mut db = persistence::open(&dir.join("study.db"))?;
+            #[cfg(feature = "probe")]
+            if std::env::args().nth(1).as_deref() == Some("--retired-scene") {
+                // Probe only, with the new PID-scoped test database.
+                db.execute(
+                    "UPDATE workspace SET state=json_set(state,'$.settings.scene','quiet')",
+                    [],
+                )?;
+            }
             if std::env::args().any(|s| s == "--restore") {
                 persistence::restore(
                     &mut db,

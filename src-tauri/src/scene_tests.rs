@@ -205,3 +205,25 @@ fn provided_scene_archives() -> Result<()> {
     fs::remove_dir_all(root)?;
     Ok(())
 }
+
+#[test]
+fn imported_static_still_supported_and_retired_id_reserved() -> Result<()> {
+    let dir = root("static")?;
+    let input = dir.join("static.zip");
+    let mut v = fixture();
+    v.as_object_mut().unwrap().remove("animation");
+    v["sceneId"] = json!("quiet");
+    fs::write(&input, pack(&v, PNG, &[], "")?)?;
+    let mut catalog = SceneCatalog::open(&dir);
+    assert!(catalog.install(&input).is_err());
+    v["sceneId"] = json!("static-fixture");
+    fs::write(&input, pack(&v, PNG, &[], "")?)?;
+    let scene = catalog.install(&input)?;
+    assert_eq!(scene.scene_id, "static-fixture");
+    let catalog = SceneCatalog::open(&dir);
+    assert_eq!(catalog.list().len(), 1);
+    assert_eq!(catalog.asset("static-fixture", false)?, PNG);
+    assert!(catalog.asset("static-fixture", true).is_err());
+    fs::remove_dir_all(dir)?;
+    Ok(())
+}

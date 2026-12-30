@@ -75,6 +75,11 @@ pub fn load(db: &Connection) -> Result<Desk> {
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
     let mut d: Desk = serde_json::from_str(&raw)?;
+    // The legacy rear-view built-in was retired in 0.4.4.
+    // Resolve it on read; don't initiate a database migration or rewrite history.
+    if d.settings.scene == "quiet" {
+        d.settings.scene = "lamplight".into();
+    }
     // Older workspace JSON had only the selected label. Preserve it, even for
     // an atypical backup with a non-preset subject.
     if !d.subjects.0.contains(&d.settings.subject) {

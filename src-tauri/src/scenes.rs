@@ -458,8 +458,10 @@ impl SceneCatalog {
     }
     fn check(&self, s: &Scene) -> Result<()> {
         ensure!(
+            // Reserve the retired ID too, so old settings cannot accidentally
+            // resolve to an unrelated imported scene.
             !matches!(s.scene_id.as_str(), "lamplight" | "quiet"),
-            "不能覆盖内置场景"
+            "不能覆盖内置或历史保留场景 ID"
         );
         if let Some(old) = self.get(&s.scene_id) {
             ensure!(old.scene_version != s.scene_version, "该场景版本已安装");

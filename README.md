@@ -13,7 +13,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-x64-426c56?style=flat-square" alt="Windows x64">
-  <img src="https://img.shields.io/badge/version-0.4.3-80583f?style=flat-square" alt="v0.4.3">
+  <img src="https://img.shields.io/badge/version-0.4.4-80583f?style=flat-square" alt="v0.4.4">
   <img src="https://img.shields.io/badge/data-local%20first-426c56?style=flat-square" alt="本地优先">
   <img src="https://img.shields.io/badge/FSRS-6.0-426c56?style=flat-square" alt="FSRS 6.0">
   <img src="https://img.shields.io/badge/code-MIT-426c56?style=flat-square" alt="自研代码 MIT">
@@ -85,7 +85,7 @@
 
 ### 05 · 把微缩世界放到桌面
 
-内置松灯书屋和静态林间侧影。场景库可导入符合 manifest 规范的 `.pinescene` / ZIP 场景包，预览后一键切换；支持暂停动画或关闭模型显示。场景是已渲染的轻量像素资源，不需要实时运行 3D 建模引擎。
+内置动态松灯书屋，暂停动画或设备无法解码时仍可显示书屋的原有正面预览。场景库也支持导入动态和静态场景，兼容符合 manifest 规范的 `.pinescene` / ZIP 场景包，预览后一键切换；支持暂停动画或关闭模型显示。场景是已渲染的轻量像素资源，不需要实时运行 3D 建模引擎。
 
 <p align="center">
   <img src="docs/screenshots/scene-library.png" width="840" alt="场景库、导入场景按钮及内置书屋预览">
@@ -95,7 +95,7 @@
 
 **运行条件：** Windows 10/11 x64、Microsoft Edge WebView2 Runtime。当前主要在 Windows 11 x64 实测，其他操作系统和多显示器/高 DPI 环境尚未全面验证。
 
-如果仓库 Releases 提供 Windows 压缩包，将整个包解压到普通文件夹，然后双击 `PineStudy.exe`。无需安装 Node.js 或 Rust。若系统缺少 WebView2，可从[微软官方页面](https://developer.microsoft.com/microsoft-edge/webview2/)获取 Evergreen Runtime。
+从 [Releases](https://github.com/AmoL-NAVI/PineStudy/releases) 下载 Windows x64 压缩包，将整个包解压到普通文件夹，然后双击 `PineStudy.exe`。无需安装 Node.js 或 Rust。若系统缺少 WebView2，可从[微软官方页面](https://developer.microsoft.com/microsoft-edge/webview2/)获取 Evergreen Runtime。
 
 1. 首页选择科目和计时模式，点击「开始专注」。
 2. 使用桌面模式时，双击小窗可返回主界面；托盘也可恢复窗口。
@@ -153,7 +153,7 @@ docs/screenshots/ 隔离演示数据的真实软件截图
 
 ## 当前阶段
 
-v0.4.3 是 Windows 本地内测版本。基础专注、学习记录、FSRS 复习及场景功能已完成；仍需扩大跨机器、长时间运行和真实用户场景验证。知识库入口目前为预留，**Obsidian 尚未接入**；云同步、移动端与 macOS/Linux 不是当前已交付功能。
+v0.4.4 是 Windows 本地内测版本。此版本移除了旧版用于验证的书屋背面静态场景；曾选择该场景的旧配置将自动回到松灯书屋，已有导入场景和学习数据不受影响。基础专注、学习记录、FSRS 复习及场景功能已完成；仍需扩大跨机器、长时间运行和真实用户场景验证。知识库入口目前为预留，**Obsidian 尚未接入**；云同步、移动端与 macOS/Linux 不是当前已交付功能。
 
 欢迎提出 Issue，描述系统版本、重现步骤和预期行为。提交截图前请自行移除私人学习记录、卡片内容或账号信息。
 

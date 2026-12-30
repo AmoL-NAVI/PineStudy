@@ -13,11 +13,10 @@
 | 文件 | 说明 |
 | --- | --- |
 | public/scenes/lamplight/forest.png、loop.webp | 松灯书屋 V2 静态预览与动态循环 |
-| public/scenes/quiet/view.png | 同一书屋的静态侧视角 |
-| src/scene/packs/lamplight.json、quiet.json | 内置场景描述，保留署名和许可标识 |
+| src/scene/packs/lamplight.json | 内置场景描述，保留署名和许可标识 |
 | docs/screenshots/home.png、archive.png、recycle-bin.png、scene-library.png、desktop.png、desktop-closed.png | 含 PixMint 场景的实际软件截图；海崖灯塔是单独的场景验收示例，不含其独立模型包 |
 
-这项许可允许满足条件的公开仓库托管，保留原作者声明，并要求适用的再分发或衍生作品继续遵守其除外条款。MITNC 中的 NC 指 No Claude，**不是 NonCommercial**。该许可不是 OSI 标准 MIT，不能把上述文件改标为无条件 MIT；定义的除外对象和范围以原文为准。另附 [静态场景许可](public/scenes/quiet/LICENSE-PixMint.txt) 与 [含场景截图许可](docs/screenshots/LICENSE-PixMint.txt)。
+这项许可允许满足条件的公开仓库托管，保留原作者声明，并要求适用的再分发或衍生作品继续遵守其除外条款。MITNC 中的 NC 指 No Claude，**不是 NonCommercial**。该许可不是 OSI 标准 MIT，不能把上述文件改标为无条件 MIT；定义的除外对象和范围以原文为准。另附 [含场景截图许可](docs/screenshots/LICENSE-PixMint.txt)。
 
 ### 库与运行时依赖
 

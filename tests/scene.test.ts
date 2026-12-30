@@ -4,19 +4,17 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { Playback, validate, type Scene } from '../src/scene/renderer'
 import pine from '../src/scene/packs/lamplight.json'
-import quiet from '../src/scene/packs/quiet.json'
+import { scene, scenes } from '../src/scene/registry'
 const asset = (s: Scene, file: string) =>
   readFileSync('public/scenes/' + s.sceneId + '/' + file)
 test('bundle integrity, dimensions and 80 × 125 ms WebP', () => {
-  for (const pack of [pine, quiet]) {
-    const s = validate(pack)
-    const png = asset(s, s.fallback)
-    assert.equal(createHash('sha256').update(png).digest('hex'), s.sha256)
-    assert.deepEqual(
-      [png.readUInt32BE(16), png.readUInt32BE(20)],
-      [s.width, s.height],
-    )
-  }
+  const s = validate(pine)
+  const png = asset(s, s.fallback)
+  assert.equal(createHash('sha256').update(png).digest('hex'), s.sha256)
+  assert.deepEqual(
+    [png.readUInt32BE(16), png.readUInt32BE(20)],
+    [s.width, s.height],
+  )
   const buf = asset(pine, pine.animation.file)
   assert.equal(
     createHash('sha256').update(buf).digest('hex'),
@@ -30,6 +28,21 @@ test('bundle integrity, dimensions and 80 × 125 ms WebP', () => {
     i += 8 + n + (n % 2)
   }
   assert.deepEqual(durations, Array(80).fill(125))
+})
+test('retired builtin falls back while static imports remain valid', () => {
+  assert.deepEqual(
+    scenes.map((s) => s.sceneId),
+    ['lamplight'],
+  )
+  assert.equal(scene('quiet').sceneId, 'lamplight')
+  const { animation, ...base } = pine
+  const still = validate({
+    ...base,
+    sceneId: 'static-fixture',
+    name: 'Static fixture',
+  })
+  assert.equal(still.animation, undefined)
+  assert.equal(still.sha256, pine.sha256)
 })
 test('invalid schema, path, size and remote resource rejected', () => {
   for (const patch of [
