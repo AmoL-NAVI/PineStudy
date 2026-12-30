@@ -88,7 +88,7 @@
 内置动态松灯书屋，暂停动画或设备无法解码时仍可显示书屋的原有正面预览。场景库也支持导入动态和静态场景，兼容符合 manifest 规范的 `.pinescene` / ZIP 场景包，预览后一键切换；支持暂停动画或关闭模型显示。场景是已渲染的轻量像素资源，不需要实时运行 3D 建模引擎。
 
 <p align="center">
-  <img src="docs/screenshots/scene-library.png" width="840" alt="场景库、导入场景按钮及内置书屋预览">
+  <img src="docs/screenshots/scene-library-v0.4.4.png" width="840" alt="场景库、导入场景按钮及内置书屋预览">
 </p>
 
 ## 使用方式
